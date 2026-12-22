@@ -192,7 +192,7 @@ On the Mac, the app or system sound that SoloSync captures is muted where it use
 
 This build is for **macOS 15 or later on Apple silicon**.
 
-1. Download `SoloSync-0.1.10.zip` from this repository's **Releases** page.
+1. Download `SoloSync-0.1.11.zip` from this repository's **Releases** page.
 2. Unzip it and move `SoloSync.app` to **Applications**. Quit any other copy of SoloSync first.
 3. It's signed with a local self-signed certificate, not notarized by Apple. On first launch, open it from Finder with right-click → **Open**, or remove the download quarantine:
 
@@ -223,7 +223,7 @@ Tips:
 ## Good to know
 
 - The main on/off switch remembers where you left it. On when SoloSync quits or the Mac restarts means on again at the next start; off stays off. Speaker Priority never turns it on or off.
-- AirPlay to a HomePod is about 2 seconds late by design. That's fine for music, but not for calls: the other person's voice would arrive late, and a call app's echo cancelling can't handle it. Calls are left out of a whole-system stream for that reason.
+- A HomePod plays a fraction of a second late, because AirPlay buffers the sound. That's fine for music, and the SoloSync sound device makes video wait for it, but it's not good for calls: the other person's voice would arrive late, and a call app's echo cancelling can't handle it. Calls are left out of a whole-system stream for that reason.
 - Several Bluetooth outputs share one radio, which shares 2.4 GHz with Wi-Fi, so they may stutter. Fewer of them, or 5 GHz Wi-Fi, helps.
 - AirPlay adds at most 0.4 s on top of what the speaker needs, and only when packets are lost.
 
