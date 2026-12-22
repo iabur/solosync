@@ -111,6 +111,10 @@ final class SourceCapture {
     /// macOS's terminate notice (S227).
     var onAppQuit: ((String, [pid_t]) -> Void)?
 
+    /// Called on the main queue when what the tap leaves out changes, such as
+    /// an app that starts or stops using a microphone (`uncovered`).
+    var onUncoveredChange: (() -> Void)?
+
     /// The session's capture rate (Rc, S16): `CaptureRate.fallback` until a
     /// tap or input format has been read.
     private(set) var sampleRate: Double = CaptureRate.fallback
@@ -153,7 +157,9 @@ final class SourceCapture {
     /// The tap and its aggregate device, while a tap source has one.
     private var tap: TapObjects?
     /// The processes the app tap covers; empty while it waits for one.
-    private var tapped: [AudioObjectID] = []
+    private var tapped: [AudioObjectID] = [] {
+        didSet { if tapped != oldValue { onUncoveredChange?() } }
+    }
     /// Listeners for the whole session: the app's processes, the input device.
     private var sessionListeners = Listeners()
     /// The session's watch on macOS's list of running apps (`AppTapFollow.followsRunningApps`).

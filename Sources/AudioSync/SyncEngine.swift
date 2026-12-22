@@ -47,6 +47,12 @@ final class StreamEngine {
         set { capture.onAppQuit = newValue }
     }
 
+    /// What the capture leaves out changed (`SourceCapture.onUncoveredChange`).
+    var onUncoveredChange: (() -> Void)? {
+        get { capture.onUncoveredChange }
+        set { capture.onUncoveredChange = newValue }
+    }
+
     /// A local output's device went away (S68) or its render callback stopped
     /// (S334), with the output's UID and which. Its renderer is already
     /// halted and detached; the speaker stays on.

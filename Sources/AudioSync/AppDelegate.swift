@@ -575,6 +575,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 clearNotices([Notice.source])
             }
         }
+        // A call app left out of the capture plays at once through the direct pass.
+        engine.onUncoveredChange = { [weak self] in self?.scheduleDirectPassUpdate() }
         engine.onAppQuit = { [weak self] bundleID, pids in
             self?.appQuit(bundleID: bundleID, pids: pids, seenByCapture: true)
         }
